@@ -1,0 +1,45 @@
+{
+  "name": "socialsim",
+  "version": "2.0.0",
+  "description": "SocialSim - AI Flight Simulator for Real-Life Social Situations",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npx convex dev\" \"next dev\"",
+    "dev:next": "next dev",
+    "dev:convex": "npx convex dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "deploy": "npx convex deploy && vercel --prod"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^6.12.0",
+    "@tailwindcss/typography": "^0.5.13",
+    "autoprefixer": "^10.4.19",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "convex": "^1.17.0",
+    "framer-motion": "^11.3.8",
+    "lucide-react": "^0.414.0",
+    "next": "^16.1.6",
+    "openai": "^4.77.0",
+    "postcss": "^8.4.40",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "svix": "^1.45.0",
+    "tailwindcss": "^3.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^16.1.6",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

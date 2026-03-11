@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# SocialSim — Development Docker Compose
+#
+# Runs Next.js with hot-reload inside Docker.
+# Source code is mounted so edits are reflected instantly.
+#
+# USAGE
+#   docker compose -f docker-compose.dev.yml up
+#   — or —
+#   make docker-dev
+#
+# NOTE: You must also run Convex separately in another terminal:
+#   npx convex dev
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  app-dev:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      # Mount the full repo for hot-reload
+      - .:/app
+      # Isolate node_modules inside the container (faster on macOS)
+      - socialsim_node_modules:/app/node_modules
+      # Preserve .next cache between restarts
+      - socialsim_next_cache:/app/.next
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+    # Install deps if missing, then start Next.js dev server only
+    # (Convex dev runs locally outside Docker — see NOTE above)
+    command: sh -c "npm install && npm run dev:next"
+    stdin_open: true
+    tty: true
+
+volumes:
+  socialsim_node_modules:
+  socialsim_next_cache:

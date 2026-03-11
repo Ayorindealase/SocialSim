@@ -1,0 +1,48 @@
+# ── Dependencies (rebuilt inside Docker) ──────────────────────────────────────
+node_modules
+
+# ── Next.js build output (rebuilt inside Docker) ──────────────────────────────
+.next
+out
+
+# ── Convex generated types (rebuilt via `npx convex codegen` in Docker) ───────
+convex/_generated
+
+# ── Environment files ─────────────────────────────────────────────────────────
+# .env.local is intentionally KEPT so NEXT_PUBLIC_* vars are available at
+# build time (Next.js bakes them into the bundle).
+# Do NOT push the built image to a public registry.
+.env
+.env.staging
+.env.production
+.env.*.local
+
+# ── Git ───────────────────────────────────────────────────────────────────────
+.git
+.gitignore
+.clerk
+
+# ── Docker files (don't need themselves in the image) ─────────────────────────
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# ── Docs & markdown ───────────────────────────────────────────────────────────
+*.md
+!README.md
+
+# ── OS / IDE ──────────────────────────────────────────────────────────────────
+.DS_Store
+.idea
+.vscode
+*.swp
+*.swo
+*~
+Thumbs.db
+
+# ── Logs & test artifacts ─────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+coverage
+.nyc_output
+test-results

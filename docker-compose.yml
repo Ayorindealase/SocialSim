@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# SocialSim — Docker Compose
+#
+# QUICK START
+# ───────────
+#   1. cp .env.example .env.local          ← copy template
+#   2. Fill in all values in .env.local    ← add your API keys
+#   3. docker compose up --build           ← build & start (http://localhost:3000)
+#
+# COMMANDS (via Makefile)
+#   make docker-build   Build the production image
+#   make docker-up      Start production container
+#   make docker-down    Stop container
+#   make docker-dev     Start dev container (hot-reload, Next.js only)
+#
+# NOTES
+# ─────
+#   • Convex, Clerk, OpenAI and Tavus are cloud services — they live in .env.local
+#   • For schema changes run `npx convex dev` locally in a separate terminal
+#   • The image is ~160 MB (standalone Next.js, no devDependencies)
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Production ──────────────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: socialsim:latest
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s

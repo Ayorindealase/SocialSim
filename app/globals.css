@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 29% 97%;
+    --foreground: 220 38% 11%;
+    --surface: 0 0% 100%;
+    --surface-muted: 215 36% 95%;
+    --border-soft: 219 31% 90%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-gray-900 antialiased;
+    background:
+      radial-gradient(70% 60% at 100% 0%, rgba(79, 70, 229, 0.1) 0%, rgba(79, 70, 229, 0) 70%),
+      radial-gradient(60% 50% at 0% 100%, rgba(13, 148, 136, 0.08) 0%, rgba(13, 148, 136, 0) 70%),
+      #f5f7fb;
+  }
+
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cdd5e1 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #cdd5e1;
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #4c6ef5 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      rgba(99, 102, 241, 0.1) 1px,
+      transparent 1px
+    );
+    background-size: 32px 32px;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      #f0f0f0 25%,
+      #e8e8e8 37%,
+      #f0f0f0 63%
+    );
+    background-size: 400px 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .app-shell-bg {
+    background:
+      radial-gradient(45% 40% at 90% 4%, rgba(79, 70, 229, 0.1) 0%, transparent 70%),
+      radial-gradient(40% 40% at 4% 100%, rgba(13, 148, 136, 0.08) 0%, transparent 70%);
+  }
+
+  .surface-card {
+    @apply bg-white/85 backdrop-blur-sm border border-slate-200/70 shadow-[0_12px_36px_-20px_rgba(15,23,42,0.32)];
+  }
+
+  .surface-soft {
+    @apply bg-white/70 backdrop-blur-sm border border-slate-200/60;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500;
+  }
+
+  .title-display {
+    @apply font-display tracking-tight text-slate-900;
+  }
+
+  .sidebar-item-active {
+    @apply bg-white/10 text-white;
+  }
+
+  .sidebar-item {
+    @apply text-slate-400 hover:bg-white/5 hover:text-slate-200;
+  }
+}
